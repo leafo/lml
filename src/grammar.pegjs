@@ -41,8 +41,8 @@ setClef
   }
 
 macro
-  = "$" name:[a-zA-Z0-9_]+ {
-    return ["macro", name.join("")]
+  = "$" name:$([a-zA-Z0-9_] [+-]? [a-zA-Z0-9_]*) {
+    return ["macro", name]
   }
 
 restoreStartPosition

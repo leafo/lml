@@ -31,7 +31,7 @@ const FRONTMATTER_RE = /^#\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*:\s*(.*)$/
 const NOTE_RE = /^([a-gA-G])([+\-=])?(\d)?(\*\d+|\/\d+)?(\.+)?(@\d+)?/
 const REST_RE = /^[rR_](\*?\d+|\/\d+)?(\.+)?(@\d+)?/
 const COMMAND_RE = /^(ks-?\d+|ts\d+\/\d+|dt\d*|ht\d*|tt\d*|m\d*|t\d+|\/[gcfGCF])/
-const MACRO_RE = /^\$([a-zA-Z0-9_]+)/
+const MACRO_RE = /^\$([a-zA-Z0-9_][+-]?[a-zA-Z0-9_]*)/
 const STRING_RE = /^"([^"\\]|\\.)*"|^'([^'\\]|\\.)*'/
 const WHITESPACE_RE = /^[\s]+/
 const COMMENT_RE = /^#[^\n]*/

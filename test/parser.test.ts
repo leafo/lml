@@ -562,6 +562,17 @@ describe("parse", () => {
         ["macro", "cm7"]
       ])
     })
+
+    it("parses macro with sharp or flat root", () => {
+      assert.deepStrictEqual(parser.parse("$f+ $b-m7"), [
+        ["macro", "f+"],
+        ["macro", "b-m7"]
+      ])
+    })
+
+    it("does not treat # as part of a macro name", () => {
+      assert.throws(() => parser.parse("$f#"), /Expected/)
+    })
   })
 
   describe("comments", () => {
@@ -1380,6 +1391,22 @@ describe("load", () => {
       const song = SongParser.load("$G7", { autoChords: false })
       assert.deepStrictEqual(song.autoChords, [
         [0, ["G", "7"]]
+      ])
+    })
+
+    it("parses sharp root with +", () => {
+      const song = SongParser.load("$f+ $F+m7", { autoChords: false })
+      assert.deepStrictEqual(song.autoChords, [
+        [0, ["F#", "M"]],
+        [0, ["F#", "m7"]]
+      ])
+    })
+
+    it("parses flat root with -", () => {
+      const song = SongParser.load("$b-m $e-m7b5", { autoChords: false })
+      assert.deepStrictEqual(song.autoChords, [
+        [0, ["Bb", "m"]],
+        [0, ["Eb", "m7b5"]]
       ])
     })
   })

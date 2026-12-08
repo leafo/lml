@@ -36,7 +36,7 @@ syn match lmlNotePosition /@[0-9]\+/ contained
 syn match lmlRest /[rR_]\(\*\?[0-9]\+\|\/[0-9]\+\)\?\.*\(@[0-9]\+\)\?/
 
 " Macros/Chords: $name
-syn match lmlMacro /\$[a-zA-Z0-9_]\+/
+syn match lmlMacro /\$[a-zA-Z0-9_][+-]\=[a-zA-Z0-9_]*/
 
 " Key signature: ks followed by optional negative and digits
 syn match lmlKeySignature /\<ks-\?[0-9]\+/

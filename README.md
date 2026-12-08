@@ -309,6 +309,13 @@ The `$` command specifies a chord symbol for auto-chord generation:
 {$Dm e f g*2}
 ```
 
+The chord root may take an accidental, written the same way as on notes: `+` for sharp and `-` for flat. (Note that `+` means sharp here, not augmented; use `aug` for augmented chords.)
+
+```
+{$f+ c5*2 a d}     # F# major
+{$b-m7 e f g*2}    # Bb minor 7
+```
+
 Supported chord types: `M`, `m`, `dim`, `dim7`, `dimM7`, `aug`, `augM7`, `M6`, `m6`, `M7`, `7`, `m7`, `m7b5`, `mM7`
 
 ### Tracks

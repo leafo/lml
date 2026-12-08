@@ -32,11 +32,15 @@ export class AutoChords {
 
   // attempt to parse chord from macro name
   static coerceChord(macro: string): [string, ChordShapeName] | undefined {
-    const m = macro.match(/([a-gA-G][#b]?)(.*)/)
+    // accidental may be written as # or b, or as + or - to match note syntax
+    const m = macro.match(/^([a-gA-G])([#b+-]?)(.*)$/)
     if (!m) { return }
-    let [, root, shape] = m
+    let [, letter, accidental, shape] = m
 
-    root = root.substr(0, 1).toUpperCase() + root.substr(1)
+    if (accidental == "+") { accidental = "#" }
+    if (accidental == "-") { accidental = "b" }
+
+    const root = letter.toUpperCase() + accidental
 
     if (shape == "") {
       shape = "M"
